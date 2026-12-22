@@ -7,10 +7,15 @@
   color: var(--crfrsr-pill-color, #ffffff);
   background-color: var(--crfrsr-pill-bg, var(--crfrsr-color-secondary));
   font-weight: var(--crfrsr-font-weight-bold, 700);
-  border-radius: var(--crfrsr-radius-sm);
+  border-radius: var(--crfrsr-pill-radius, var(--crfrsr-radius-sm));
   cursor: default;
   /* Default font size; consumers override per-size via className if desired. */
   font-size: var(--crfrsr-pill-font-size, var(--crfrsr-font-size-xs, 0.75rem));
+}
+
+:where(.crfrsr-pill) {
+  border: var(--crfrsr-pill-border, 0 solid var(--crfrsr-color-border, currentColor));
+  box-shadow: var(--crfrsr-pill-shadow, none);
 }
 
 .crfrsr-pill--uppercase .crfrsr-pill__label {
@@ -18,7 +23,7 @@
 }
 
 .crfrsr-pill--hoverable {
-  transition: background-color 0.2s ease;
+  transition: background-color var(--crfrsr-transition-duration, 0.2s) ease;
 }
 .crfrsr-pill--hoverable:hover {
   background-color: var(--crfrsr-pill-bg-hover, var(--crfrsr-pill-bg));

@@ -28,20 +28,20 @@
   z-index: 50;
   width: 18rem;
   padding: var(--crfrsr-spacing-md, 16px);
-  border-radius: var(--crfrsr-radius-md);
-  border: 1px solid var(--crfrsr-color-border);
-  background-color: var(--crfrsr-color-surface);
-  color: var(--crfrsr-color-text);
-  box-shadow: var(--crfrsr-shadow-md);
+  border-radius: var(--crfrsr-popover-radius, var(--crfrsr-radius-md));
+  border: var(--crfrsr-popover-border, 1px solid var(--crfrsr-color-border));
+  background-color: var(--crfrsr-popover-bg, var(--crfrsr-color-surface));
+  color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
+  box-shadow: var(--crfrsr-popover-shadow, var(--crfrsr-shadow-md));
   outline: none;
   transform-origin: var(--radix-popover-content-transform-origin);
 }
 /* Duration (0.2s) must match the 200ms search-reset timer in Combobox.tsx. */
 .crfrsr-popover__content[data-state='open'] {
-  animation: crfrsr-popover-in 0.2s ease-out;
+  animation: crfrsr-popover-in var(--crfrsr-popover-duration, 0.2s) ease-out;
 }
 .crfrsr-popover__content[data-state='closed'] {
-  animation: crfrsr-popover-out 0.2s ease-in;
+  animation: crfrsr-popover-out var(--crfrsr-popover-duration, 0.2s) ease-in;
 }
 
 /* ----- Command (cmdk) -------------------------------------------------- */
@@ -52,15 +52,15 @@
   width: 100%;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--crfrsr-radius-md);
-  background-color: var(--crfrsr-color-surface);
-  color: var(--crfrsr-color-text);
+  border-radius: var(--crfrsr-popover-radius, var(--crfrsr-radius-md));
+  background-color: var(--crfrsr-popover-bg, var(--crfrsr-color-surface));
+  color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
 }
 
 .crfrsr-command__input-wrapper {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--crfrsr-color-border);
+  border-bottom: 1px solid var(--crfrsr-popover-separator-color, var(--crfrsr-color-border));
   padding: 0 var(--crfrsr-spacing-sm-plus, 12px);
 }
 
@@ -73,23 +73,51 @@
 }
 
 .crfrsr-command__input {
+  --_bg: var(--crfrsr-input-bg, transparent);
+  --_color: var(--crfrsr-input-color, inherit);
+  --_border: var(--crfrsr-input-border, 0);
+  --_shadow: var(--crfrsr-input-shadow);
   display: flex;
   height: var(--crfrsr-control-height-lg, 2.5rem);
   width: 100%;
-  border: 0;
-  border-radius: var(--crfrsr-radius-md);
-  background-color: transparent;
-  padding: var(--crfrsr-spacing-sm-plus, 12px) 0;
+  margin: var(--crfrsr-search-margin, 0);
+  border: var(--_border);
+  border-radius: var(--crfrsr-input-radius, var(--crfrsr-radius-md));
+  background-color: var(--_bg);
+  padding: var(--crfrsr-spacing-sm-plus, 12px) var(--crfrsr-search-padding-x, 0px);
   font-size: var(--crfrsr-font-size-sm, 0.875rem);
-  color: inherit;
+  color: var(--_color);
   outline: none;
 }
+:where(.crfrsr-command__input) {
+  box-shadow: var(--_shadow, none);
+}
+/* :where keeps hover below the focus, invalid and disabled states. */
+.crfrsr-command__input:where(:hover:not(:disabled)) {
+  --_bg: var(--crfrsr-input-bg-hover, var(--crfrsr-input-bg, transparent));
+  --_color: var(--crfrsr-input-color-hover, var(--crfrsr-input-color, inherit));
+  --_border: var(--crfrsr-input-border-hover, var(--crfrsr-input-border, 0));
+  --_shadow: var(--crfrsr-input-shadow-hover, var(--crfrsr-input-shadow));
+}
+.crfrsr-command__input:focus-visible {
+  --_bg: var(--crfrsr-input-bg-focus, var(--crfrsr-input-bg, transparent));
+  --_color: var(--crfrsr-input-color-focus, var(--crfrsr-input-color, inherit));
+  --_border: var(--crfrsr-input-border-focus, var(--crfrsr-input-border, 0));
+  --_shadow: var(--crfrsr-input-shadow-focus, var(--crfrsr-input-shadow));
+  outline: var(--crfrsr-input-focus-outline, var(--crfrsr-focus-outline, none));
+  outline-offset: var(--crfrsr-focus-outline-offset, 0px);
+}
 .crfrsr-command__input::placeholder {
-  color: var(--crfrsr-color-text-secondary);
+  color: var(--crfrsr-input-placeholder-color, var(--crfrsr-color-text-secondary));
 }
 .crfrsr-command__input:disabled {
+  --_bg: var(--crfrsr-input-bg-disabled, var(--crfrsr-input-bg, transparent));
+  --_color: var(--crfrsr-input-color-disabled, var(--crfrsr-input-color, inherit));
+  --_border: var(--crfrsr-input-border-disabled, var(--crfrsr-input-border, 0));
+  --_shadow: var(--crfrsr-input-shadow-disabled, var(--crfrsr-input-shadow));
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: var(--crfrsr-disabled-opacity, 0.5);
+  text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 
 .crfrsr-command__list {
@@ -107,13 +135,13 @@
 .crfrsr-command__group {
   overflow: hidden;
   padding: var(--crfrsr-spacing-xs, 4px);
-  color: var(--crfrsr-color-text);
+  color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
 }
 .crfrsr-command__group [cmdk-group-heading] {
   padding: var(--crfrsr-spacing-xs-plus, 6px) var(--crfrsr-spacing-sm, 8px);
   font-size: var(--crfrsr-font-size-xs, 0.75rem);
   font-weight: var(--crfrsr-font-weight-medium, 500);
-  color: var(--crfrsr-color-text-secondary);
+  color: var(--crfrsr-popover-heading-color, var(--crfrsr-color-text-secondary));
 }
 
 .crfrsr-command__item {
@@ -123,24 +151,26 @@
   gap: var(--crfrsr-spacing-sm, 8px);
   cursor: default;
   user-select: none;
-  border-radius: var(--crfrsr-radius-sm);
+  border-radius: var(--crfrsr-item-radius, var(--crfrsr-radius-sm));
   padding: var(--crfrsr-spacing-xs-plus, 6px) var(--crfrsr-spacing-sm, 8px);
   font-size: var(--crfrsr-font-size-sm, 0.875rem);
-  color: var(--crfrsr-color-text);
+  color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
   outline: none;
 }
 .crfrsr-command__item[data-disabled='true'] {
   pointer-events: none;
-  opacity: 0.5;
+  color: var(--crfrsr-item-color-disabled, var(--crfrsr-popover-color, var(--crfrsr-color-text)));
+  opacity: var(--crfrsr-disabled-opacity, 0.5);
+  text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 .crfrsr-command__item[data-selected='true'] {
-  background-color: var(--crfrsr-color-surface-hover);
-  color: var(--crfrsr-color-text);
+  background-color: var(--crfrsr-item-highlight-bg, var(--crfrsr-color-surface-hover));
+  color: var(--crfrsr-item-highlight-color, var(--crfrsr-popover-color, var(--crfrsr-color-text)));
 }
 
 .crfrsr-command__separator {
   height: 1px;
-  background-color: var(--crfrsr-color-border);
+  background-color: var(--crfrsr-popover-separator-color, var(--crfrsr-color-border));
 }
 
 /* ----- Combobox (overrides win over the command defaults above) -------- */
@@ -185,7 +215,7 @@
   border: 0;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  transition: opacity var(--crfrsr-transition-duration, 0.2s) ease, color var(--crfrsr-transition-duration, 0.2s) ease;
   z-index: 10;
 }
 .crfrsr-combobox:hover .crfrsr-combobox__clear {

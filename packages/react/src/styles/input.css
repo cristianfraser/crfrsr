@@ -1,49 +1,88 @@
 /* crfrsr Design System — Input & Textarea */
 
+/* Skin hooks (README, "Skinning controls"): each state rule reassigns the private
+   --_* variables and the properties are declared once. */
 .crfrsr-input {
+  --_bg: var(--crfrsr-input-bg, var(--crfrsr-color-surface));
+  --_color: var(--crfrsr-input-color, var(--crfrsr-color-text));
+  --_border: var(--crfrsr-input-border, 1px solid var(--crfrsr-color-border));
+  --_shadow: var(--crfrsr-input-shadow);
   display: block;
   width: 100%;
   font-family: inherit;
   line-height: 1.25;
-  color: var(--crfrsr-color-text);
-  background-color: var(--crfrsr-color-surface);
-  border: 1px solid var(--crfrsr-color-border);
-  border-radius: var(--crfrsr-radius-lg);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--_color);
+  background-color: var(--_bg);
+  border: var(--_border);
+  border-radius: var(--crfrsr-input-radius, var(--crfrsr-radius-lg));
+  transition: border-color var(--crfrsr-transition-duration, 0.2s) ease, box-shadow var(--crfrsr-transition-duration, 0.2s) ease;
+}
+:where(.crfrsr-input) {
+  box-shadow: var(--_shadow, none);
 }
 
 .crfrsr-input::placeholder {
   opacity: 1;
-  color: var(--crfrsr-color-text-disabled);
+  color: var(--crfrsr-input-placeholder-color, var(--crfrsr-color-text-disabled));
 }
 
+/* :where keeps hover below the focus, invalid and disabled states. */
+.crfrsr-input:where(:hover:not(:disabled)) {
+  --_bg: var(--crfrsr-input-bg-hover, var(--crfrsr-input-bg, var(--crfrsr-color-surface)));
+  --_color: var(--crfrsr-input-color-hover, var(--crfrsr-input-color, var(--crfrsr-color-text)));
+  --_border: var(--crfrsr-input-border-hover, var(--crfrsr-input-border, 1px solid var(--crfrsr-color-border)));
+  --_shadow: var(--crfrsr-input-shadow-hover, var(--crfrsr-input-shadow));
+}
+
+/* As on the button: ring and field shadow share box-shadow, "off" is `0 0 #0000`. */
 .crfrsr-input:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--crfrsr-color-background),
-    0 0 0 4px var(--crfrsr-color-focus-ring);
-}
-
-.crfrsr-input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  --_bg: var(--crfrsr-input-bg-focus, var(--crfrsr-input-bg, var(--crfrsr-color-surface)));
+  --_color: var(--crfrsr-input-color-focus, var(--crfrsr-input-color, var(--crfrsr-color-text)));
+  --_border: var(--crfrsr-input-border-focus, var(--crfrsr-input-border, 1px solid var(--crfrsr-color-border)));
+  --_shadow: var(--crfrsr-input-shadow-focus, var(--crfrsr-input-shadow));
+  outline: var(--crfrsr-input-focus-outline, var(--crfrsr-focus-outline, none));
+  outline-offset: var(--crfrsr-focus-outline-offset, 0px);
+  box-shadow: var(
+      --crfrsr-focus-ring,
+      0 0 0 2px var(--crfrsr-color-background),
+      0 0 0 4px var(--crfrsr-color-focus-ring)
+    ),
+    var(--_shadow, 0 0 #0000);
 }
 
 /* Error state rides in on the native attribute, the way `disabled` does —
    there is no `invalid` prop. */
 .crfrsr-input[aria-invalid='true'] {
-  border-color: var(--crfrsr-color-error);
+  --_bg: var(--crfrsr-input-bg-invalid, var(--crfrsr-input-bg, var(--crfrsr-color-surface)));
+  --_color: var(--crfrsr-input-color-invalid, var(--crfrsr-input-color, var(--crfrsr-color-text)));
+  --_shadow: var(--crfrsr-input-shadow-invalid, var(--crfrsr-input-shadow));
+  border-color: var(--crfrsr-input-border-color-invalid, var(--crfrsr-color-error));
 }
 .crfrsr-input[aria-invalid='true']:focus-visible {
-  box-shadow: 0 0 0 2px var(--crfrsr-color-background),
-    0 0 0 4px var(--crfrsr-color-error);
+  box-shadow: var(
+      --crfrsr-focus-ring,
+      0 0 0 2px var(--crfrsr-color-background),
+      0 0 0 4px var(--crfrsr-color-error)
+    ),
+    var(--_shadow, 0 0 #0000);
+}
+
+.crfrsr-input:disabled {
+  --_bg: var(--crfrsr-input-bg-disabled, var(--crfrsr-input-bg, var(--crfrsr-color-surface)));
+  --_color: var(--crfrsr-input-color-disabled, var(--crfrsr-input-color, var(--crfrsr-color-text)));
+  --_border: var(--crfrsr-input-border-disabled, var(--crfrsr-input-border, 1px solid var(--crfrsr-color-border)));
+  --_shadow: var(--crfrsr-input-shadow-disabled, var(--crfrsr-input-shadow));
+  opacity: var(--crfrsr-disabled-opacity, 0.5);
+  text-shadow: var(--crfrsr-disabled-text-shadow, none);
+  cursor: not-allowed;
 }
 
 /* Autofill paints its own background; repaint it with the token colors. */
 .crfrsr-input:-webkit-autofill,
 .crfrsr-input:-webkit-autofill:hover,
 .crfrsr-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--crfrsr-color-text);
-  -webkit-box-shadow: 0 0 0 1000px var(--crfrsr-color-surface) inset;
+  -webkit-text-fill-color: var(--_color);
+  -webkit-box-shadow: var(--_shadow, 0 0 #0000), 0 0 0 1000px var(--_bg) inset;
 }
 
 /* ----- Sizes ----------------------------------------------------------- */

@@ -261,6 +261,101 @@ the colors of `body`, unless `skipBodyColors` is set.
 The Combobox virtualizes its rows at a fixed `estimateItemSize`; raise it when a
 theme makes items taller.
 
+## 🎭 Skinning controls
+
+CSS-only hooks that restyle Button, Input, Textarea, Combobox and Pill. Set them in a
+stylesheet on `:root`; unset, every control renders as before. They are not part of the
+theme object, and `ThemeProvider` writes none of them.
+
+- A value used for `box-shadow` shares the list with the focus ring, so write "no shadow"
+  as `0 0 #0000`. `none` there voids the whole declaration on focus.
+- A `border` variable is the full shorthand (`1px solid #000`, `0 solid transparent`).
+- `--crfrsr-radius-*` are written inline by `ThemeProvider`; use the radius hooks below.
+
+### Button
+
+Solid variants (`primary`, `secondary`, `outline`, `danger`) read
+`--crfrsr-btn-<variant>-<prop><state>`, then `--crfrsr-btn-<prop><state>` (one skin for
+all of them), then the library default. `<prop>` is `bg`, `color`, `border` or `shadow`;
+`<state>` is empty, `-hover`, `-pressed` or `-disabled`. The shared form loses to a variant
+form the app already sets, such as `--crfrsr-btn-primary-bg`.
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-btn[-variant]-bg` | background | primary: `--crfrsr-color-primary`; secondary: `--crfrsr-color-surface-hover`; outline: `transparent`; danger: `--crfrsr-color-error` |
+| `--crfrsr-btn[-variant]-bg-hover` | hovered background | primary: `--crfrsr-color-primary-dark`; secondary: `--crfrsr-color-divider`; outline: `--crfrsr-color-surface-hover`; danger: error mixed 85% with black |
+| `--crfrsr-btn[-variant]-color` | text | primary, danger: `--crfrsr-color-text-on-primary`; secondary, outline: `--crfrsr-color-text` |
+| `--crfrsr-btn[-variant]-border` | border | outline: `1px solid --crfrsr-color-border`; others: none |
+| `--crfrsr-btn[-variant]-shadow` | box-shadow | none |
+| `…-bg-pressed`, `…-color-hover`, `…-color-pressed`, `…-border-hover`, `…-border-pressed`, `…-shadow-hover`, `…-shadow-pressed` | that state | the hover (with a pointer) or rest value |
+| `…-bg-disabled`, `…-color-disabled`, `…-border-disabled`, `…-shadow-disabled` | disabled | the rest value |
+| `--crfrsr-btn-ghost-color` | ghost text | `--crfrsr-color-text` |
+| `--crfrsr-btn-ghost-bg-hover` | ghost hovered background | `--crfrsr-color-surface-hover` |
+| `--crfrsr-btn-link-color` / `-color-hover` | link text | `--crfrsr-color-primary` / `-primary-dark` |
+| `--crfrsr-btn-link-bg-hover` | link hovered background | `transparent` |
+| `--crfrsr-btn-color-disabled` | also disabled ghost and link text | their rest colour |
+| `--crfrsr-btn-radius` | corner radius | `--crfrsr-radius-lg` |
+| `--crfrsr-btn-pressed-offset` | `translate` while pressed (moves the whole button) | `none` |
+| `--crfrsr-btn-link-focus-outline-offset` | link outline offset | `0px` |
+
+### Focus, disabled and motion
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-focus-ring` | box-shadow ring of buttons and inputs; off is `0 0 #0000` | 2px background + 2px `--crfrsr-color-focus-ring` (error colour on an invalid input) |
+| `--crfrsr-focus-outline` | outline on focus | `none` |
+| `--crfrsr-focus-outline-offset` | its offset | `0px` |
+| `--crfrsr-input-focus-outline` | outline of inputs only | `--crfrsr-focus-outline` |
+| `--crfrsr-disabled-opacity` | disabled buttons, inputs, items | `0.5` |
+| `--crfrsr-disabled-text-shadow` | their text shadow | `none` |
+| `--crfrsr-transition-duration` | control transitions | `0.2s` |
+| `--crfrsr-popover-duration` | popover open and close animation | `0.2s` |
+
+### Input, Textarea, Combobox search field
+
+`<state>` is empty, `-hover`, `-focus`, `-invalid` or `-disabled`; an unset state keeps the
+rest value. Invalid wins over focus, and both win over hover. The search field has no
+invalid state and starts bare.
+
+| Variable | Styles | Default (search field) |
+|---|---|---|
+| `--crfrsr-input-bg<state>` | background | `--crfrsr-color-surface` (`transparent`) |
+| `--crfrsr-input-color<state>` | text | `--crfrsr-color-text` (inherited) |
+| `--crfrsr-input-border<state>` (no `-invalid`) | border | `1px solid --crfrsr-color-border` (none) |
+| `--crfrsr-input-border-color-invalid` | invalid border colour | `--crfrsr-color-error` |
+| `--crfrsr-input-shadow<state>` | box-shadow | none |
+| `--crfrsr-input-placeholder-color` | placeholder | `--crfrsr-color-text-disabled` (`-text-secondary`) |
+| `--crfrsr-input-radius` | corner radius | `--crfrsr-radius-lg` (`-md`) |
+| `--crfrsr-search-margin` | margin of the search field | `0` |
+| `--crfrsr-search-padding-x` | its horizontal padding | `0px` |
+
+### Combobox popover and items
+
+The library draws no trigger and no selected mark: both come from the app (`trigger`,
+`renderOption`).
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-popover-bg` | background | `--crfrsr-color-surface` |
+| `--crfrsr-popover-color` | text | `--crfrsr-color-text` |
+| `--crfrsr-popover-border` | border | `1px solid --crfrsr-color-border` |
+| `--crfrsr-popover-shadow` | box-shadow | `--crfrsr-shadow-md` |
+| `--crfrsr-popover-radius` | corner radius | `--crfrsr-radius-md` |
+| `--crfrsr-popover-heading-color` | group heading | `--crfrsr-color-text-secondary` |
+| `--crfrsr-popover-separator-color` | separator and line under the search field | `--crfrsr-color-border` |
+| `--crfrsr-item-highlight-bg` / `-color` | highlighted item | `--crfrsr-color-surface-hover` / popover text |
+| `--crfrsr-item-color-disabled` | disabled item text | popover text |
+| `--crfrsr-item-radius` | item corner radius | `--crfrsr-radius-sm` |
+
+### Pill
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-pill-bg` / `-bg-hover` / `-color` | colours (the `color` and `hoverColor` props set the backgrounds inline) | `--crfrsr-color-secondary` / rest / `#ffffff` |
+| `--crfrsr-pill-border` | border | none |
+| `--crfrsr-pill-shadow` | box-shadow | none |
+| `--crfrsr-pill-radius` | corner radius | `--crfrsr-radius-sm` |
+
 ## 📱 Example Applications
 
 ### Web Example
