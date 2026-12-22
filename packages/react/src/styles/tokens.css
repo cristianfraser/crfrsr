@@ -62,12 +62,26 @@
   --crfrsr-radius-full: 9999px;
 
   /* Spacing */
+  --crfrsr-spacing-2xs: 2px;
   --crfrsr-spacing-xs: 4px;
+  --crfrsr-spacing-xs-plus: 6px;
   --crfrsr-spacing-sm: 8px;
+  --crfrsr-spacing-sm-plus: 12px;
   --crfrsr-spacing-md: 16px;
   --crfrsr-spacing-lg: 24px;
   --crfrsr-spacing-xl: 32px;
   --crfrsr-spacing-2xl: 48px;
+
+  /* Control sizes */
+  --crfrsr-control-height-sm: 1.75rem;
+  --crfrsr-control-height-md: 2rem;
+  --crfrsr-control-height-lg: 2.5rem;
+  --crfrsr-button-padding-x-sm: var(--crfrsr-spacing-sm-plus);
+  --crfrsr-button-padding-x-md: var(--crfrsr-spacing-md);
+  --crfrsr-button-padding-x-lg: var(--crfrsr-spacing-lg);
+  --crfrsr-input-padding-x-sm: var(--crfrsr-spacing-xs-plus);
+  --crfrsr-input-padding-x-md: var(--crfrsr-spacing-sm);
+  --crfrsr-input-padding-x-lg: var(--crfrsr-spacing-sm-plus);
 
   /* Shadow */
   --crfrsr-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);

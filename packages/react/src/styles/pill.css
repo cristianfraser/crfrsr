@@ -26,19 +26,19 @@
 
 /* Space between glyph and label only when both are present. */
 .crfrsr-pill__glyph + .crfrsr-pill__label {
-  margin-left: 0.125rem;
+  margin-left: var(--crfrsr-spacing-2xs, 2px);
 }
 
 /* ----- Sizes ----------------------------------------------------------- */
 
 .crfrsr-pill--default {
-  padding: 1px 0.375rem;
+  padding: 1px var(--crfrsr-spacing-xs-plus, 6px);
 }
 .crfrsr-pill--small {
-  padding: 1px 0.25rem;
+  padding: 1px var(--crfrsr-spacing-xs, 4px);
   line-height: 12px;
 }
 .crfrsr-pill--icon {
-  padding: 1px 0.25rem;
+  padding: 1px var(--crfrsr-spacing-xs, 4px);
   line-height: 12px;
 }

@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--crfrsr-spacing-sm, 8px);
   white-space: nowrap;
   font-family: inherit;
   font-weight: var(--crfrsr-font-weight-medium, 500);
@@ -102,23 +102,23 @@
    flex row with no extra alignment. */
 
 .crfrsr-btn--sm {
-  height: 1.75rem;
-  padding: 0 0.75rem;
+  height: var(--crfrsr-control-height-sm, 1.75rem);
+  padding: 0 var(--crfrsr-button-padding-x-sm, var(--crfrsr-spacing-sm-plus, 12px));
   font-size: var(--crfrsr-font-size-xs, 0.75rem);
 }
 .crfrsr-btn--md {
-  height: 2rem;
-  padding: 0 1rem;
+  height: var(--crfrsr-control-height-md, 2rem);
+  padding: 0 var(--crfrsr-button-padding-x-md, var(--crfrsr-spacing-md, 16px));
   font-size: var(--crfrsr-font-size-sm, 0.875rem);
 }
 .crfrsr-btn--lg {
-  height: 2.5rem;
-  padding: 0 1.5rem;
+  height: var(--crfrsr-control-height-lg, 2.5rem);
+  padding: 0 var(--crfrsr-button-padding-x-lg, var(--crfrsr-spacing-lg, 24px));
   font-size: var(--crfrsr-font-size-lg, 1.125rem);
 }
 .crfrsr-btn--icon {
-  width: 2rem;
-  height: 2rem;
+  width: var(--crfrsr-control-height-md, 2rem);
+  height: var(--crfrsr-control-height-md, 2rem);
   padding: 0;
 }
 

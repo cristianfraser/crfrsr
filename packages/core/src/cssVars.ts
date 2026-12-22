@@ -8,7 +8,15 @@
  */
 
 import { ColorMode } from './colors';
-import { Theme, ThemeOverrides, createTheme } from './theme';
+import { CssLength, Theme, ThemeOverrides, createTheme } from './theme';
+
+/** A length token as CSS: numbers are px, strings are passed through. */
+export function toCssLength(value: CssLength): string {
+  if (typeof value === 'number' ? !Number.isFinite(value) : value.trim() === '') {
+    throw new Error(`Invalid length token: ${JSON.stringify(value)}`);
+  }
+  return typeof value === 'number' ? `${value}px` : value;
+}
 
 /** Convenience wrapper: build a (possibly overridden) theme, then map it to vars. */
 export function getCssVariables(
@@ -19,7 +27,9 @@ export function getCssVariables(
 }
 
 /** Maps a resolved Theme to the --crfrsr-* variables the shipped CSS reads. */
-export function themeToCssVariables(theme: Theme): Record<string, string> {
+export function themeToCssVariables(theme: Theme<CssLength>): Record<string, string> {
+  const s = theme.spacing;
+  const { height, buttonPaddingX, inputPaddingX } = theme.control;
   const c = theme.colors;
   const t = theme.typography;
 
@@ -72,13 +82,28 @@ export function themeToCssVariables(theme: Theme): Record<string, string> {
     '--crfrsr-radius-lg': theme.radius.lg,
     '--crfrsr-radius-full': theme.radius.full,
 
-    // Spacing (numeric tokens are emitted as px)
-    '--crfrsr-spacing-xs': `${theme.spacing.xs}px`,
-    '--crfrsr-spacing-sm': `${theme.spacing.sm}px`,
-    '--crfrsr-spacing-md': `${theme.spacing.md}px`,
-    '--crfrsr-spacing-lg': `${theme.spacing.lg}px`,
-    '--crfrsr-spacing-xl': `${theme.spacing.xl}px`,
-    '--crfrsr-spacing-2xl': `${theme.spacing['2xl']}px`,
+    // Spacing
+    '--crfrsr-spacing-2xs': toCssLength(s['2xs']),
+    '--crfrsr-spacing-xs': toCssLength(s.xs),
+    '--crfrsr-spacing-xs-plus': toCssLength(s['xs-plus']),
+    '--crfrsr-spacing-sm': toCssLength(s.sm),
+    '--crfrsr-spacing-sm-plus': toCssLength(s['sm-plus']),
+    '--crfrsr-spacing-md': toCssLength(s.md),
+    '--crfrsr-spacing-lg': toCssLength(s.lg),
+    '--crfrsr-spacing-xl': toCssLength(s.xl),
+    '--crfrsr-spacing-2xl': toCssLength(s['2xl']),
+
+    // Control sizes. An unset padding follows its spacing step, through var(),
+    // so a stylesheet that redefines the step moves the control too.
+    '--crfrsr-control-height-sm': toCssLength(height.sm ?? '1.75rem'),
+    '--crfrsr-control-height-md': toCssLength(height.md ?? '2rem'),
+    '--crfrsr-control-height-lg': toCssLength(height.lg ?? '2.5rem'),
+    '--crfrsr-button-padding-x-sm': toCssLength(buttonPaddingX.sm ?? 'var(--crfrsr-spacing-sm-plus)'),
+    '--crfrsr-button-padding-x-md': toCssLength(buttonPaddingX.md ?? 'var(--crfrsr-spacing-md)'),
+    '--crfrsr-button-padding-x-lg': toCssLength(buttonPaddingX.lg ?? 'var(--crfrsr-spacing-lg)'),
+    '--crfrsr-input-padding-x-sm': toCssLength(inputPaddingX.sm ?? 'var(--crfrsr-spacing-xs-plus)'),
+    '--crfrsr-input-padding-x-md': toCssLength(inputPaddingX.md ?? 'var(--crfrsr-spacing-sm)'),
+    '--crfrsr-input-padding-x-lg': toCssLength(inputPaddingX.lg ?? 'var(--crfrsr-spacing-sm-plus)'),
 
     // Shadow
     '--crfrsr-shadow-sm': theme.shadow.sm,

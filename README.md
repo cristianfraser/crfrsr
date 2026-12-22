@@ -235,6 +235,32 @@ function App() {
 
 All components automatically adapt to the current theme mode, ensuring consistent styling across light and dark themes.
 
+## 📐 Spacing and control sizes
+
+Component CSS reads its paddings, gaps and control heights from `--crfrsr-*`
+variables. A number in a theme is px; a string is any CSS value, so a web app can
+point a token at its own variable and the components follow it live:
+
+```ts
+const theme: ThemeOverrides = {
+  spacing: { sm: 'var(--space-4)', md: 'var(--space-7)' },
+  control: { height: { md: 'var(--control-md)' } },
+};
+```
+
+Spacing steps: `2xs` 2, `xs` 4, `xs-plus` 6, `sm` 8, `sm-plus` 12, `md` 16, `lg`
+24, `xl` 32, `2xl` 48. Control tokens: `height`, `buttonPaddingX` and
+`inputPaddingX`, each by `sm` / `md` / `lg`. Unset heights are 1.75 / 2 / 2.5rem
+and unset paddings follow the spacing scale. React Native themes take numbers
+only.
+
+`ThemeProvider` writes the variables inline on `<html>`, so a plain stylesheet rule
+cannot override them: redefine the app variable a token points at instead. It also sets
+the colors of `body`, unless `skipBodyColors` is set.
+
+The Combobox virtualizes its rows at a fixed `estimateItemSize`; raise it when a
+theme makes items taller.
+
 ## 📱 Example Applications
 
 ### Web Example

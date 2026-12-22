@@ -4,7 +4,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--crfrsr-spacing-xs, 4px);
 }
 
 .crfrsr-field__label {
@@ -19,7 +19,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 0.125rem;
+  margin-top: var(--crfrsr-spacing-2xs, 2px);
   font-size: var(--crfrsr-font-size-xs, 0.75rem);
   color: var(--crfrsr-color-error);
 }

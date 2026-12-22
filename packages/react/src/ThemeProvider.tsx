@@ -5,10 +5,11 @@ import {
   createTheme,
   ColorMode,
   themeToCssVariables,
+  CssLength,
 } from '@crfrsr/core';
 
 interface ThemeContextValue {
-  theme: Theme;
+  theme: Theme<CssLength>;
   setMode: React.Dispatch<React.SetStateAction<ColorMode>>;
   toggleMode: () => void;
   isLight: boolean;
@@ -26,6 +27,11 @@ export interface ThemeProviderProps {
    */
   theme?: ThemeOverrides;
   skipBodyFontFamily?: boolean;
+  /**
+   * Leave `body`'s text and background colors to the app's stylesheet, which the
+   * provider's inline styles would otherwise always beat.
+   */
+  skipBodyColors?: boolean;
 }
 
 export function ThemeProvider({
@@ -33,6 +39,7 @@ export function ThemeProvider({
   initialMode = 'light',
   theme: themeOverrides,
   skipBodyFontFamily = false,
+  skipBodyColors = false,
 }: ThemeProviderProps) {
   const [mode, setMode] = React.useState<ColorMode>(initialMode);
 
@@ -65,9 +72,11 @@ export function ThemeProvider({
     if (!skipBodyFontFamily) {
       document.body.style.fontFamily = theme.typography.fontFamily.base;
     }
-    document.body.style.color = theme.colors.text;
-    document.body.style.backgroundColor = theme.colors.background;
-  }, [mode, theme, skipBodyFontFamily]);
+    if (!skipBodyColors) {
+      document.body.style.color = theme.colors.text;
+      document.body.style.backgroundColor = theme.colors.background;
+    }
+  }, [mode, theme, skipBodyFontFamily, skipBodyColors]);
 
   const toggleMode = React.useCallback(() => {
     setMode(prevMode => prevMode === 'dark' ? 'light' : 'dark');

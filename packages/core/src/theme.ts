@@ -4,7 +4,39 @@
 
 import { ColorMode, ColorPalette, getColors } from './colors';
 
-export interface Theme {
+/**
+ * A length token. Numbers are px on every platform. Strings are CSS values
+ * (`var(--space-4)`, `1.5rem`) and only the web understands them, so a theme
+ * that may hold one is `Theme<CssLength>`; the default `Theme` stays numeric.
+ */
+export type CssLength = number | string;
+
+export type SpacingStep =
+  | '2xs'
+  | 'xs'
+  | 'xs-plus'
+  | 'sm'
+  | 'sm-plus'
+  | 'md'
+  | 'lg'
+  | 'xl'
+  | '2xl';
+
+export type ControlSize = 'sm' | 'md' | 'lg';
+
+/**
+ * Box sizes of the web controls. Every entry is optional: an unset one keeps the
+ * default in `themeToCssVariables` (heights in rem, paddings following the
+ * spacing scale).
+ */
+export interface ControlTokens<L extends CssLength = number> {
+  /** Shared by Button and Input, so the two line up; `md` also sizes icon buttons. */
+  height: Partial<Record<ControlSize, L>>;
+  buttonPaddingX: Partial<Record<ControlSize, L>>;
+  inputPaddingX: Partial<Record<ControlSize, L>>;
+}
+
+export interface Theme<L extends CssLength = number> {
   mode: ColorMode;
   colors: ColorPalette;
   typography: {
@@ -34,14 +66,8 @@ export interface Theme {
       relaxed: number;
     };
   };
-  spacing: {
-    xs: number;
-    sm: number;
-    md: number;
-    lg: number;
-    xl: number;
-    '2xl': number;
-  };
+  spacing: Record<SpacingStep, L>;
+  control: ControlTokens<L>;
   radius: {
     sm: string;
     md: string;
@@ -85,12 +111,20 @@ export const defaultTheme: Theme = {
     },
   },
   spacing: {
+    '2xs': 2,
     xs: 4,
+    'xs-plus': 6,
     sm: 8,
+    'sm-plus': 12,
     md: 16,
     lg: 24,
     xl: 32,
     '2xl': 48,
+  },
+  control: {
+    height: {},
+    buttonPaddingX: {},
+    inputPaddingX: {},
   },
   radius: {
     sm: '0.25rem',   // 4px
@@ -110,7 +144,7 @@ export const defaultTheme: Theme = {
  * independently. Apps mount the shared ThemeProvider with one of these — they
  * should never build their own provider.
  */
-export interface ThemeOverrides {
+export interface ThemeOverrides<L extends CssLength = CssLength> {
   colors?: Partial<Record<ColorMode, Partial<ColorPalette>>>;
   typography?: {
     fontFamily?: Partial<Theme['typography']['fontFamily']>;
@@ -118,12 +152,18 @@ export interface ThemeOverrides {
     fontWeight?: Partial<Theme['typography']['fontWeight']>;
     lineHeight?: Partial<Theme['typography']['lineHeight']>;
   };
-  spacing?: Partial<Theme['spacing']>;
+  spacing?: Partial<Theme<L>['spacing']>;
+  control?: Partial<ControlTokens<L>>;
   radius?: Partial<Theme['radius']>;
   shadow?: Partial<Theme['shadow']>;
 }
 
-export function createTheme(mode: ColorMode = 'light', overrides?: ThemeOverrides): Theme {
+export function createTheme(mode?: ColorMode, overrides?: ThemeOverrides<number>): Theme;
+export function createTheme(mode?: ColorMode, overrides?: ThemeOverrides): Theme<CssLength>;
+export function createTheme(
+  mode: ColorMode = 'light',
+  overrides?: ThemeOverrides
+): Theme<CssLength> {
   const base = defaultTheme;
   return {
     mode,
@@ -135,6 +175,11 @@ export function createTheme(mode: ColorMode = 'light', overrides?: ThemeOverride
       lineHeight: { ...base.typography.lineHeight, ...overrides?.typography?.lineHeight },
     },
     spacing: { ...base.spacing, ...overrides?.spacing },
+    control: {
+      height: { ...base.control.height, ...overrides?.control?.height },
+      buttonPaddingX: { ...base.control.buttonPaddingX, ...overrides?.control?.buttonPaddingX },
+      inputPaddingX: { ...base.control.inputPaddingX, ...overrides?.control?.inputPaddingX },
+    },
     radius: { ...base.radius, ...overrides?.radius },
     shadow: { ...base.shadow, ...overrides?.shadow },
   };
