@@ -12,7 +12,7 @@
   white-space: nowrap;
   font-family: inherit;
   font-weight: var(--crfrsr-font-weight-medium, 500);
-  line-height: 1.25;
+  line-height: var(--crfrsr-control-line-height, 1.25);
   border-radius: var(--crfrsr-btn-radius, var(--crfrsr-radius-lg));
   cursor: pointer;
   transition: background-color var(--crfrsr-transition-duration, 0.2s) ease,
@@ -21,7 +21,7 @@
     box-shadow var(--crfrsr-transition-duration, 0.2s) ease;
   user-select: none;
 }
-/* Ghost and link never set it, so an ancestor's value must not reach them. */
+/* Link never sets it, so an ancestor's value must not reach it. */
 :where(.crfrsr-btn) {
   --_shadow: initial;
   box-shadow: var(--_shadow, none);
@@ -172,13 +172,31 @@
 /* ghost */
 .crfrsr-btn--ghost {
   --_color: var(--crfrsr-btn-ghost-color, var(--crfrsr-color-text));
+  --_border: var(--crfrsr-btn-ghost-border, 0 solid var(--crfrsr-color-border, currentColor));
+  --_shadow: var(--crfrsr-btn-ghost-shadow, var(--crfrsr-btn-shadow));
   background-color: transparent;
   color: var(--_color);
 }
+:where(.crfrsr-btn--ghost) {
+  border: var(--_border);
+}
 .crfrsr-btn--ghost:hover:not(:disabled) {
   background-color: var(--crfrsr-btn-ghost-bg-hover, var(--crfrsr-color-surface-hover));
+  --_border: var(--crfrsr-btn-ghost-border-hover, var(--crfrsr-btn-ghost-border, 0 solid var(--crfrsr-color-border, currentColor)));
+  --_shadow: var(--crfrsr-btn-ghost-shadow-hover, var(--crfrsr-btn-shadow-hover, var(--crfrsr-btn-ghost-shadow, var(--crfrsr-btn-shadow))));
+}
+/* Pressed falls back to what the button already shows, as on the solid variants. */
+.crfrsr-btn--ghost:active:not(:disabled) {
+  --_border: var(--crfrsr-btn-ghost-border-pressed, var(--crfrsr-btn-ghost-border, 0 solid var(--crfrsr-color-border, currentColor)));
+  --_shadow: var(--crfrsr-btn-ghost-shadow-pressed, var(--crfrsr-btn-shadow-pressed, var(--crfrsr-btn-ghost-shadow, var(--crfrsr-btn-shadow))));
+}
+.crfrsr-btn--ghost:hover:active:not(:disabled) {
+  --_border: var(--crfrsr-btn-ghost-border-pressed, var(--crfrsr-btn-ghost-border-hover, var(--crfrsr-btn-ghost-border, 0 solid var(--crfrsr-color-border, currentColor))));
+  --_shadow: var(--crfrsr-btn-ghost-shadow-pressed, var(--crfrsr-btn-shadow-pressed, var(--crfrsr-btn-ghost-shadow-hover, var(--crfrsr-btn-shadow-hover, var(--crfrsr-btn-ghost-shadow, var(--crfrsr-btn-shadow))))));
 }
 .crfrsr-btn--ghost:disabled {
+  --_border: var(--crfrsr-btn-ghost-border-disabled, var(--crfrsr-btn-ghost-border, 0 solid var(--crfrsr-color-border, currentColor)));
+  --_shadow: var(--crfrsr-btn-ghost-shadow-disabled, var(--crfrsr-btn-shadow-disabled, var(--crfrsr-btn-ghost-shadow, var(--crfrsr-btn-shadow))));
   --_color: var(
     --crfrsr-btn-color-disabled,
     var(--crfrsr-btn-ghost-color, var(--crfrsr-color-text))

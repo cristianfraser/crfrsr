@@ -16,6 +16,8 @@
 :where(.crfrsr-pill) {
   border: var(--crfrsr-pill-border, 0 solid var(--crfrsr-color-border, currentColor));
   box-shadow: var(--crfrsr-pill-shadow, none);
+  /* The default size has no line height of its own; small and icon override this. */
+  line-height: var(--crfrsr-pill-line-height, inherit);
 }
 
 .crfrsr-pill--uppercase .crfrsr-pill__label {
@@ -41,9 +43,9 @@
 }
 .crfrsr-pill--small {
   padding: 1px var(--crfrsr-spacing-xs, 4px);
-  line-height: 12px;
+  line-height: var(--crfrsr-pill-line-height, 12px);
 }
 .crfrsr-pill--icon {
   padding: 1px var(--crfrsr-spacing-xs, 4px);
-  line-height: 12px;
+  line-height: var(--crfrsr-pill-line-height, 12px);
 }

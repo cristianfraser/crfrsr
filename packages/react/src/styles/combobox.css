@@ -94,6 +94,7 @@
 /* (0,0,1): above reset.css's `input { margin: 0 }`, below any consumer class. */
 input:where(.crfrsr-command__input) {
   margin: var(--crfrsr-search-margin, 0);
+  line-height: var(--crfrsr-control-line-height, inherit);
 }
 /* :where keeps hover below the focus, invalid and disabled states. */
 .crfrsr-command__input:where(:hover:not(:disabled)) {

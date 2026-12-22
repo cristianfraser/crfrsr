@@ -10,7 +10,7 @@
   display: block;
   width: 100%;
   font-family: inherit;
-  line-height: 1.25;
+  line-height: var(--crfrsr-control-line-height, 1.25);
   color: var(--_color);
   background-color: var(--_bg);
   border: var(--_border);
@@ -116,6 +116,6 @@
   height: auto;
   padding-top: var(--crfrsr-spacing-sm, 8px);
   padding-bottom: var(--crfrsr-spacing-sm, 8px);
-  line-height: 1.5;
+  line-height: var(--crfrsr-textarea-line-height, 1.5);
   /* resize: vertical comes from reset.css */
 }

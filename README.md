@@ -276,7 +276,7 @@ theme object, and `ThemeProvider` writes none of them.
 
 Solid variants (`primary`, `secondary`, `outline`, `danger`) read
 `--crfrsr-btn-<variant>-<prop><state>`, then `--crfrsr-btn-<prop><state>` (one skin for
-all of them), then the library default. `<prop>` is `bg`, `color`, `border` or `shadow`;
+all of them), then the library default. Of the shared forms, `ghost` reads only `shadow`. `<prop>` is `bg`, `color`, `border` or `shadow`;
 `<state>` is empty, `-hover`, `-pressed` or `-disabled`. The shared form loses to a variant
 form the app already sets, such as `--crfrsr-btn-primary-bg`.
 
@@ -291,12 +291,22 @@ form the app already sets, such as `--crfrsr-btn-primary-bg`.
 | `…-bg-disabled`, `…-color-disabled`, `…-border-disabled`, `…-shadow-disabled` | disabled | the rest value |
 | `--crfrsr-btn-ghost-color` | ghost text | `--crfrsr-color-text` |
 | `--crfrsr-btn-ghost-bg-hover` | ghost hovered background | `--crfrsr-color-surface-hover` |
+| `--crfrsr-btn-ghost-shadow<state>`, then `--crfrsr-btn-shadow<state>` | ghost box-shadow | none |
+| `--crfrsr-btn-ghost-border<state>` (no shared form) | ghost border | none |
 | `--crfrsr-btn-link-color` / `-color-hover` | link text | `--crfrsr-color-primary` / `-primary-dark` |
 | `--crfrsr-btn-link-bg-hover` | link hovered background | `transparent` |
 | `--crfrsr-btn-color-disabled` | also disabled ghost and link text | their rest colour |
 | `--crfrsr-btn-radius` | corner radius | `--crfrsr-radius-lg` |
 | `--crfrsr-btn-pressed-offset` | `translate` while pressed: moves the whole button, edges included; not `link` | `none` |
 | `--crfrsr-btn-link-focus-outline-offset` | link outline offset | `0px` |
+
+### Line height
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-control-line-height` | Button (not `link`), Input, search field | `1.25` (search field: inherited) |
+| `--crfrsr-textarea-line-height` | Textarea | `1.5` |
+| `--crfrsr-pill-line-height` | Pill, all sizes | `12px` on `small` and `icon`, inherited on `default` |
 
 ### Focus, disabled and motion
 
