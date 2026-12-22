@@ -80,7 +80,6 @@
   display: flex;
   height: var(--crfrsr-control-height-lg, 2.5rem);
   width: 100%;
-  margin: var(--crfrsr-search-margin, 0);
   border: var(--_border);
   border-radius: var(--crfrsr-input-radius, var(--crfrsr-radius-md));
   background-color: var(--_bg);
@@ -91,6 +90,10 @@
 }
 :where(.crfrsr-command__input) {
   box-shadow: var(--_shadow, none);
+}
+/* (0,0,1): above reset.css's `input { margin: 0 }`, below any consumer class. */
+input:where(.crfrsr-command__input) {
+  margin: var(--crfrsr-search-margin, 0);
 }
 /* :where keeps hover below the focus, invalid and disabled states. */
 .crfrsr-command__input:where(:hover:not(:disabled)) {
@@ -117,6 +120,8 @@
   --_shadow: var(--crfrsr-input-shadow-disabled, var(--crfrsr-input-shadow));
   cursor: not-allowed;
   opacity: var(--crfrsr-disabled-opacity, 0.5);
+}
+:where(.crfrsr-command__input:disabled) {
   text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 
@@ -145,6 +150,7 @@
 }
 
 .crfrsr-command__item {
+  --_color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
   position: relative;
   display: flex;
   align-items: center;
@@ -154,13 +160,15 @@
   border-radius: var(--crfrsr-item-radius, var(--crfrsr-radius-sm));
   padding: var(--crfrsr-spacing-xs-plus, 6px) var(--crfrsr-spacing-sm, 8px);
   font-size: var(--crfrsr-font-size-sm, 0.875rem);
-  color: var(--crfrsr-popover-color, var(--crfrsr-color-text));
+  color: var(--_color);
   outline: none;
 }
 .crfrsr-command__item[data-disabled='true'] {
   pointer-events: none;
-  color: var(--crfrsr-item-color-disabled, var(--crfrsr-popover-color, var(--crfrsr-color-text)));
+  --_color: var(--crfrsr-item-color-disabled, var(--crfrsr-popover-color, var(--crfrsr-color-text)));
   opacity: var(--crfrsr-disabled-opacity, 0.5);
+}
+:where(.crfrsr-command__item[data-disabled='true']) {
   text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 .crfrsr-command__item[data-selected='true'] {

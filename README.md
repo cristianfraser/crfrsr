@@ -263,7 +263,7 @@ theme makes items taller.
 
 ## 🎭 Skinning controls
 
-CSS-only hooks that restyle Button, Input, Textarea, Combobox and Pill. Set them in a
+CSS-only hooks that restyle Button, Input, Textarea, Field, Combobox and Pill. Set them in a
 stylesheet on `:root`; unset, every control renders as before. They are not part of the
 theme object, and `ThemeProvider` writes none of them.
 
@@ -295,7 +295,7 @@ form the app already sets, such as `--crfrsr-btn-primary-bg`.
 | `--crfrsr-btn-link-bg-hover` | link hovered background | `transparent` |
 | `--crfrsr-btn-color-disabled` | also disabled ghost and link text | their rest colour |
 | `--crfrsr-btn-radius` | corner radius | `--crfrsr-radius-lg` |
-| `--crfrsr-btn-pressed-offset` | `translate` while pressed (moves the whole button) | `none` |
+| `--crfrsr-btn-pressed-offset` | `translate` while pressed: moves the whole button, edges included; not `link` | `none` |
 | `--crfrsr-btn-link-focus-outline-offset` | link outline offset | `0px` |
 
 ### Focus, disabled and motion
@@ -329,6 +329,13 @@ invalid state and starts bare.
 | `--crfrsr-search-margin` | margin of the search field | `0` |
 | `--crfrsr-search-padding-x` | its horizontal padding | `0px` |
 
+### Field
+
+| Variable | Styles | Default |
+|---|---|---|
+| `--crfrsr-field-label-color` | label text | `--crfrsr-color-text-secondary` |
+| `--crfrsr-field-error-color` | error message | `--crfrsr-color-error` |
+
 ### Combobox popover and items
 
 The library draws no trigger and no selected mark: both come from the app (`trigger`,
@@ -352,6 +359,7 @@ The library draws no trigger and no selected mark: both come from the app (`trig
 | Variable | Styles | Default |
 |---|---|---|
 | `--crfrsr-pill-bg` / `-bg-hover` / `-color` | colours (the `color` and `hoverColor` props set the backgrounds inline) | `--crfrsr-color-secondary` / rest / `#ffffff` |
+| `--crfrsr-pill-font-size` | type size | `--crfrsr-font-size-xs` |
 | `--crfrsr-pill-border` | border | none |
 | `--crfrsr-pill-shadow` | box-shadow | none |
 | `--crfrsr-pill-radius` | corner radius | `--crfrsr-radius-sm` |

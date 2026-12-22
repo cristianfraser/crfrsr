@@ -34,6 +34,11 @@
   --_shadow: var(--crfrsr-input-shadow-hover, var(--crfrsr-input-shadow));
 }
 
+/* reset.css clears the shadow of natively invalid fields in Firefox; keep the field's. */
+.crfrsr-input:-moz-ui-invalid {
+  box-shadow: var(--_shadow, none);
+}
+
 /* As on the button: ring and field shadow share box-shadow, "off" is `0 0 #0000`. */
 .crfrsr-input:focus-visible {
   --_bg: var(--crfrsr-input-bg-focus, var(--crfrsr-input-bg, var(--crfrsr-color-surface)));
@@ -73,8 +78,10 @@
   --_border: var(--crfrsr-input-border-disabled, var(--crfrsr-input-border, 1px solid var(--crfrsr-color-border)));
   --_shadow: var(--crfrsr-input-shadow-disabled, var(--crfrsr-input-shadow));
   opacity: var(--crfrsr-disabled-opacity, 0.5);
-  text-shadow: var(--crfrsr-disabled-text-shadow, none);
   cursor: not-allowed;
+}
+:where(.crfrsr-input:disabled) {
+  text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 
 /* Autofill paints its own background; repaint it with the token colors. */

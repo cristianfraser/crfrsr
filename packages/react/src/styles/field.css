@@ -9,7 +9,7 @@
 
 .crfrsr-field__label {
   font-size: var(--crfrsr-font-size-xs, 0.75rem);
-  color: var(--crfrsr-color-text-secondary);
+  color: var(--crfrsr-field-label-color, var(--crfrsr-color-text-secondary));
 }
 
 /* Out of flow, so showing or hiding it never reflows the form around it. It
@@ -21,5 +21,5 @@
   right: 0;
   margin-top: var(--crfrsr-spacing-2xs, 2px);
   font-size: var(--crfrsr-font-size-xs, 0.75rem);
-  color: var(--crfrsr-color-error);
+  color: var(--crfrsr-field-error-color, var(--crfrsr-color-error));
 }

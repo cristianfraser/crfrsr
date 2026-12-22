@@ -40,14 +40,17 @@
     var(--_shadow, 0 0 #0000);
 }
 
-.crfrsr-btn:active:not(:disabled) {
+/* Link sits inline in text, so it never moves. */
+:where(.crfrsr-btn:not(.crfrsr-btn--link):active:not(:disabled)) {
   translate: var(--crfrsr-btn-pressed-offset, none);
 }
 
 .crfrsr-btn:disabled {
   opacity: var(--crfrsr-disabled-opacity, 0.5);
-  text-shadow: var(--crfrsr-disabled-text-shadow, none);
   cursor: not-allowed;
+}
+:where(.crfrsr-btn:disabled) {
+  text-shadow: var(--crfrsr-disabled-text-shadow, none);
 }
 
 /* ----- Variants -------------------------------------------------------- */
